@@ -1,0 +1,100 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 8,
+    
+    "modules-left": [
+    "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+
+    ],
+
+    "modules-right": [
+        "network",
+        "temperature",
+        "disk",
+        "cpu",
+        "memory",
+        "clock",
+        "pulseaudio"
+        //"wlr/taskbar"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "sort-by-number": true,
+        "all-outputs": false
+    },
+    // Network
+    "network": {
+        "format-ethernet": "E: {ipaddr}",
+        "format-wifi": "W: {essid} ({signalStrength}%)",
+        "format-disconnected": "Network: down",
+        "tooltip": false
+    },
+
+    // Battery
+    "battery": {
+        "format": "{status} {capacity}% {time}",
+        "format-charging": "+ {capacity}%",
+        "format-discharging": "- {capacity}%",
+        "tooltip": false
+    },
+
+    // CPU temperature
+    "temperature": {
+        "format": "CPU: {temperatureC} °C",
+        "critical-threshold": 80,
+        "tooltip": false
+    },
+
+    // Disk
+    "disk": {
+        "interval": 30,
+        "path": "/",
+        "format": "DISK: {free}",
+        "tooltip": false
+    },
+
+    // CPU
+    "cpu": {
+        "interval": 1,
+        "format": "CPU: {usage}%",
+        "tooltip": false
+    },
+
+    // Memory
+    "memory": {
+        "interval": 1,
+        "format": "MEM: {used:0.1f}G ─ {avail:0.1f}G",
+        "tooltip": false
+    },
+
+    // Volume
+    "pulseaudio": {
+        "format": "♪: {volume}%",
+        "format-muted": "♪: muted",
+        "tooltip": false
+    },
+
+    // Time
+    "clock": {
+        "interval": 1,
+        "format": "🇸🇪 {:%a %d %B %H:%M}",
+        "tooltip": false
+    },
+
+    "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 18,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+    },
+}

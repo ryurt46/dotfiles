@@ -1,0 +1,79 @@
+* {
+    font-family: "Office Code Pro";
+    font-size: 14px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: #2E3440;
+    color: #D8DEE9;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    margin: 0 8px;
+}
+
+#network,
+#battery,
+#temperature,
+#disk,
+#cpu,
+#memory,
+#pulseaudio,
+
+#workspaces button.active {
+    color: #00ffff;
+}
+
+#clock {
+    padding: 0 8px;
+    margin: 3px 2px;
+}
+
+#network {
+    color: #A3BE8C;
+}
+
+#battery {
+    color: #8FBCBB;
+}
+
+#temperature {
+    color: #EBCB8B;
+}
+
+#disk {
+    color: #81A1C1;
+}
+
+#cpu {
+    color: #88C0D0;
+}
+
+#memory {
+    color: #B48EAD;
+}
+
+#pulseaudio {
+    color: #A3BE8C;
+}
+
+#clock {
+    color: #D8DEE9;
+}
+
+#temperature.critical {
+    color: #BF616A;
+}
+
+#battery.warning {
+    color: #EBCB8B;
+}
+
+#battery.critical {
+    color: #BF616A;
+}
