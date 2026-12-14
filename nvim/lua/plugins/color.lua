@@ -1,7 +1,29 @@
 -- lua/plugins/colors.lua
 return {
-  -- MOLOKAI BLACK BG
+
+{
+  'NTBBloodbath/doom-one.nvim',
+  config = function()
+    vim.g.doom_one_terminal_colors = true
+    vim.g.doom_one_italic_comments = false
+    vim.g.doom_one_enable_treesitter = true
+    vim.g.doom_one_transparent_background = false
+    vim.g.doom_one_plugin_nvim_tree = true
+    vim.g.doom_one_plugin_telescope = true
+
+    vim.cmd('colorscheme doom-one')
+  end
+},
   --[[
+  {
+    'D0nw0r/dark2026.nvim',
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.cmd.colorscheme 'dark2026'
+    end,
+  },
+  -- MOLOKAI BLACK BG
   {
     'tomasr/molokai',
     priority = 1000,
@@ -24,7 +46,6 @@ return {
       })
     end,
   },
- ]]
   {
     'ownself/dracula-colorful.nvim',
     priority = 1000,
@@ -52,6 +73,7 @@ return {
     end,
   },
 
+  ]]
   --[[
   {
     -- add dracula

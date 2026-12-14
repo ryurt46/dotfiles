@@ -2,14 +2,26 @@ local map = vim.api.nvim_set_keymap
 local opts = { noremap = true, silent = true }
 
 vim.keymap.set('v', '<leader>cf', function()
-  vim.lsp.buf.format { range = true }
+  local start_pos = vim.api.nvim_buf_get_mark(0, '<')
+  local end_pos = vim.api.nvim_buf_get_mark(0, '>')
+
+  vim.lsp.buf.format {
+    range = {
+      start = { start_pos[1], start_pos[2] },
+      ['end'] = { end_pos[1], end_pos[2] },
+    },
+  }
 end, { desc = 'Format selection' })
 
--- Move line up and dowwn
-map('n', '<A-j>', ':m .+1<CR>==', opts) -- move line up(n)
-map('n', '<A-k>', ':m .-2<CR>==', opts) -- move line down(n)
-map('v', '<A-j>', ":m '>+1<CR>gv=gv", opts) -- move line up(v)
-map('v', '<A-k>', ":m '<-2<CR>gv=gv", opts) -- move line down(v)
+-- Move line up and down
+map('n', '<A-j>', ':m .+1<CR>==', opts)
+map('n', '<A-k>', ':m .-2<CR>==', opts)
+map('v', '<A-j>', ":m '>+1<CR>gv=gv", opts)
+map('v', '<A-k>', ":m '<-2<CR>gv=gv", opts)
+map('n', '<A-Down>', ':m .+1<CR>==', opts)
+map('n', '<A-Up>', ':m .-2<CR>==', opts)
+map('v', '<A-Down>', ":m '>+1<CR>gv=gv", opts)
+map('v', '<A-Up>', ":m '<-2<CR>gv=gv", opts)
 
 -- GitSigns
 map('n', '<A-å>', ':Gitsigns toggle_current_line_blame<CR>', opts)
@@ -41,6 +53,7 @@ vim.keymap.set('n', '<F3>', toggle_diagnostics, { desc = 'Toggle diagnostics' })
 vim.keymap.set('n', '<A-F3>', toggle_diagnostics, { desc = 'Toggle diagnostics (AltGr)' })
 map('n', '<F2>', ':lua vim.diagnostic.goto_prev()<CR>', opts)
 map('n', '<leader>q', ':lua vim.diagnostic.setloclist()<CR>', opts)
+map('n', '<leader>e', ':lua vim.diagnostic.open_float()<CR>', opts)
 
 -- Terminal exit
 map('t', '<Esc><Esc>', '<C-\\><C-n>', opts)
@@ -124,15 +137,15 @@ vim.api.nvim_create_autocmd('BufReadPost', {
 })
 
 -- DAP keymaps
-map('n', '<F4>', ":lua require('dapui').toggle()<CR>", opts)
-map('n', '<F5>', ":lua require'dap'.continue()<CR>", opts)
-map('n', '<F7>', ":lua require'dap'.step_over()<CR>", opts)
-map('n', '<F8>', ":lua require'dap'.step_into()<CR>", opts)
-map('n', '<F9>', ":lua require'dap'.step_out()<CR>", opts)
-map('n', '<leader>b', ":lua require'dap'.toggle_breakpoint()<CR>", opts)
-map('n', '<leader>B', ':lua require\'dap\'.set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>', opts)
-map('n', '<leader>dr', ":lua require'dap'.repl.open()<CR>", opts)
-map('n', '<leader>dl', ":lua require'dap'.run_last()<CR>", opts)
+-- map('n', '<F4>', ":lua require('dapui').toggle()<CR>", opts)
+-- map('n', '<F5>', ":lua require'dap'.continue()<CR>", opts)
+-- map('n', '<F7>', ":lua require'dap'.step_over()<CR>", opts)
+-- map('n', '<F8>', ":lua require'dap'.step_into()<CR>", opts)
+-- map('n', '<F9>', ":lua require'dap'.step_out()<CR>", opts)
+-- map('n', '<leader>b', ":lua require'dap'.toggle_breakpoint()<CR>", opts)
+-- map('n', '<leader>B', ':lua require\'dap\'.set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>', opts)
+-- map('n', '<leader>dr', ":lua require'dap'.repl.open()<CR>", opts)
+-- map('n', '<leader>dl', ":lua require'dap'.run_last()<CR>", opts)
 
 -- LSP general keymaps
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -142,16 +155,26 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local nmap = function(lhs, rhs, desc)
       vim.keymap.set('n', lhs, rhs, { buffer = buf, desc = 'LSP: ' .. desc })
     end
-    --nmap('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
+
     nmap('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
     nmap('K', vim.lsp.buf.hover, 'Hover Documentation')
-    nmap('gr', require('telescope.builtin').lsp_references, 'Goto References')
-    nmap('gI', require('telescope.builtin').lsp_implementations, 'Goto Implementation')
-    nmap('<leader>D', require('telescope.builtin').lsp_type_definitions, 'Type Definition')
-    nmap('<leader>ds', require('telescope.builtin').lsp_document_symbols, 'Document Symbols')
-    nmap('<leader>ws', require('telescope.builtin').lsp_dynamic_workspace_symbols, 'Workspace Symbols')
+    nmap('gr', function()
+      require('fzf-lua').lsp_references()
+    end, 'Goto References')
+    nmap('gI', function()
+      require('fzf-lua').lsp_implementations()
+    end, 'Goto Implementation')
+    nmap('<leader>D', function()
+      require('fzf-lua').lsp_typedefs()
+    end, 'Type Definition')
+    nmap('<leader>ds', function()
+      require('fzf-lua').lsp_document_symbols()
+    end, 'Document Symbols')
+    nmap('<leader>ws', function()
+      require('fzf-lua').lsp_live_workspace_symbols()
+    end, 'Workspace Symbols')
     nmap('<leader>rn', vim.lsp.buf.rename, 'Rename')
-    nmap('<leader>ca', vim.lsp.buf.code_action, 'Code Action', { 'n', 'x' })
+    nmap('<leader>ca', vim.lsp.buf.code_action, 'Code Action')
     nmap('gD', vim.lsp.buf.declaration, 'Goto Declaration')
 
     -- Optional inlay hints toggle
@@ -164,73 +187,91 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
-local function telescope_map(lhs, rhs, desc)
+-- fzf-lua keymaps
+local function fzf_map(lhs, rhs, desc)
   vim.keymap.set('n', lhs, function()
-    local ok, builtin = pcall(require, 'telescope.builtin')
+    local ok, fzf = pcall(require, 'fzf-lua')
     if ok then
-      rhs(builtin)
+      rhs(fzf)
     else
-      vim.notify('Telescope not loaded', vim.log.levels.WARN)
+      vim.notify('fzf-lua not loaded', vim.log.levels.WARN)
     end
   end, { desc = desc })
 end
 
-telescope_map('<leader>sh', function(builtin)
-  builtin.help_tags()
+fzf_map('<leader>sh', function(fzf)
+  fzf.helptags()
 end, '[S]earch [H]elp')
-telescope_map('<leader>sk', function(builtin)
-  builtin.keymaps()
+
+fzf_map('<leader>sk', function(fzf)
+  fzf.keymaps()
 end, '[S]earch [K]eymaps')
-telescope_map('<leader>sf', function(builtin)
-  builtin.find_files()
+
+fzf_map('<leader>sf', function(fzf)
+  fzf.files()
 end, '[S]earch [F]iles')
-telescope_map('<leader>ss', function(builtin)
-  builtin.builtin()
-end, '[S]earch [S]elect Telescope')
-telescope_map('<leader>sw', function(builtin)
-  builtin.grep_string()
+
+fzf_map('<leader>ss', function(fzf)
+  fzf.builtin()
+end, '[S]earch [S]elect fzf-lua')
+
+fzf_map('<leader>sw', function(fzf)
+  fzf.grep_cword()
 end, '[S]earch current [W]ord')
-telescope_map('<leader>sg', function(builtin)
-  builtin.live_grep()
+
+fzf_map('<leader>sg', function(fzf)
+  fzf.live_grep()
 end, '[S]earch by [G]rep')
-telescope_map('<leader>sd', function(builtin)
-  builtin.diagnostics()
+
+fzf_map('<leader>sd', function(fzf)
+  fzf.diagnostics_workspace()
 end, '[S]earch [D]iagnostics')
-telescope_map('<leader>sr', function(builtin)
-  builtin.resume()
+
+fzf_map('<leader>sr', function(fzf)
+  fzf.resume()
 end, '[S]earch [R]esume')
-telescope_map('<leader>s.', function(builtin)
-  builtin.oldfiles()
+
+fzf_map('<leader>s.', function(fzf)
+  fzf.oldfiles()
 end, '[S]earch Recent Files')
-telescope_map('<leader><leader>', function(builtin)
-  builtin.buffers()
+
+fzf_map('<leader>b', function(fzf)
+  fzf.buffers()
 end, 'Find existing buffers')
 
 -- Fuzzy search in current buffer
-telescope_map('<leader>/', function(builtin)
-  builtin.current_buffer_fuzzy_find(require('telescope.themes').get_dropdown { winblend = 10, previewer = false })
+fzf_map('<leader>/', function(fzf)
+  fzf.blines()
 end, '[/] Fuzzily search in current buffer')
 
 -- Live grep in open files
-telescope_map('<leader>s/', function(builtin)
-  builtin.live_grep { grep_open_files = true, prompt_title = 'Live Grep in Open Files' }
+fzf_map('<leader>s/', function(fzf)
+  fzf.live_grep {
+    rg_glob = true,
+    -- Use the open-files-only option if supported by your fzf-lua version.
+    -- Otherwise this performs a normal live grep across the project.
+    grep_open_files = true,
+    prompt = 'Live Grep in Open Files> ',
+  }
 end, '[S]earch [/] in Open Files')
 
 -- Search Neovim config files
-telescope_map('<leader>sn', function(builtin)
-  builtin.find_files { cwd = vim.fn.stdpath 'config' }
+fzf_map('<leader>sn', function(fzf)
+  fzf.files {
+    cwd = vim.fn.stdpath 'config',
+    prompt = 'Neovim config> ',
+  }
 end, '[S]earch [N]eovim files')
 
 -- Copying
-
-telescope_map('<localleader>yp', function()
+vim.keymap.set('n', '<localleader>yp', function()
   vim.fn.setreg('+', vim.fn.expand '%:p:.')
-end, '[Y]ank [P]ath')
+end, { desc = '[Y]ank [P]ath' })
 
-telescope_map('<localleader>yd', function()
+vim.keymap.set('n', '<localleader>yd', function()
   vim.fn.setreg('+', vim.fn.expand '%:h')
-end, '[Y]ank [D]irectory')
+end, { desc = '[Y]ank [D]irectory' })
 
-telescope_map('<localleader>yf', function()
+vim.keymap.set('n', '<localleader>yf', function()
   vim.fn.setreg('+', vim.fn.expand '%:t:r')
-end, '[Y]ank [F]ile name')
+end, { desc = '[Y]ank [F]ile name' })

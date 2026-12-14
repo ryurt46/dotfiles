@@ -7,8 +7,8 @@ return {
         icons_enabled = true,
         -- theme = 'powerline',
         theme = 'onedark',
-        component_separators = { left = '', right = '' },
-        section_separators = { left = '', right = '' },
+        component_separators = {},
+        section_separators = {},
         disabled_filetypes = {
           statusline = {},
           winbar = {},
@@ -39,10 +39,8 @@ return {
         },
         lualine_c = { 'filename' },
         lualine_x = {
-          function()
-            return vim.bo.fileformat
-          end,
           'encoding',
+          'fileformat',
           'filetype',
         },
         lualine_y = { 'progress' },

@@ -17,6 +17,29 @@ return {
     'hrsh7th/cmp-nvim-lsp',
   },
   config = function()
+    -- 1. Map .qss to the 'qss' filetype and use the CSS Tree-sitter parser
+    vim.filetype.add {
+      extension = {
+        qss = 'qss',
+        css = 'css'
+      },
+    }
+    vim.treesitter.language.register('css', 'qss')
+
+    -- 2. Configure cssls to support 'qss' and ignore Qt-specific property warnings
+    vim.lsp.config('cssls', {
+      capabilities = capabilities,
+      filetypes = { 'css', 'scss', 'less', 'qss' },
+      settings = {
+        css = {
+          lint = {
+            unknownProperties = 'ignore', -- Prevents warnings on qproperty-* and Qt rules
+            unknownAtRules = 'ignore',
+          },
+        },
+      },
+    })
+
     local capabilities = vim.tbl_deep_extend('force', vim.lsp.protocol.make_client_capabilities(), require('cmp_nvim_lsp').default_capabilities())
 
     -- Build clangd command
@@ -29,10 +52,10 @@ return {
       '--enable-config',
       '--clang-tidy',
       '--completion-style=detailed',
-      '--offset-encoding=utf-16',
-      '--header-insertion=never',
+      '--offset-encoding=utf-8',
+      '--header-insertion=iwyu',
       '--pretty',
-      '--query-driver=/usr/bin/g++',
+      '--query-driver=/usr/bin/c++,/usr/bin/g++',
     }
 
     if root then
@@ -59,7 +82,7 @@ return {
       },
     })
 
-    local simple_servers = { 'jdtls', 'pyright', 'rust_analyzer', 'ts_ls' }
+    local simple_servers = { 'jdtls', 'pyright', 'rust_analyzer', 'ts_ls', 'ocamllsp', 'clojure_lsp', 'gopls', 'zls', 'cssls'}
     for _, server in ipairs(simple_servers) do
       vim.lsp.config(server, {
         capabilities = capabilities,
@@ -67,7 +90,7 @@ return {
     end
 
     -- Enable all servers
-    vim.lsp.enable { 'clangd', 'lua_ls', 'jdtls', 'pyright', 'rust_analyzer', 'ts_ls' }
+    vim.lsp.enable { 'clangd', 'lua_ls', 'jdtls', 'pyright', 'rust_analyzer', 'ts_ls', 'ocamllsp', 'clojure_lsp', 'gopls', 'zls', 'cssls' }
 
     -- Mason tool installer
     require('mason-tool-installer').setup {
@@ -78,6 +101,9 @@ return {
         'jdtls',
         'pyright',
         'rust-analyzer',
+        'ocamllsp',
+        'clojure_lsp',
+        'css-lsp',
       },
     }
     require('mason-lspconfig').setup()

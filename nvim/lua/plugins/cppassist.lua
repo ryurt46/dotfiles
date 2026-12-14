@@ -1,7 +1,7 @@
 return {
   'Kohirus/cppassist.nvim',
-  ft = { 'c', 'cpp', 'cc', 'h', 'hpp' }, -- laddas bara för dessa filtyper
-  cmd = { 'CppassistSwitchSourceHeader', 'CppassistGotoHeader' }, -- om du vill köra kommandona direkt
+  ft = { 'c', 'cpp', 'cc', 'cxx', 'h', 'hpp' },
+  cmd = { 'CppassistSwitchSourceHeader', 'CppassistGotoHeader' },
   config = function()
     require('cppassist').setup {
       switch_sh = {

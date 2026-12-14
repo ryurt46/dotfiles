@@ -11,7 +11,7 @@ if not vim.loop.fs_stat(lazypath) then
 end
 
 vim.opt.rtp:prepend(lazypath)
-
+vim.env.PATH = vim.env.HOME .. '/.opam/default/bin:' .. vim.env.PATH
 vim.opt.termguicolors = true
 vim.opt.background = 'dark'
 vim.g.one_allow_italics = 1
@@ -23,8 +23,8 @@ require 'core.ui'
 require('lazy').setup {
   defaults = { lazy = true },
   -- grundläggande plugins
-  'tpope/vim-sleuth',
-  'nmac427/guess-indent.nvim',
+  -- 'tpope/vim-sleuth',
+  -- 'nmac427/guess-indent.nvim',
   { import = 'plugins.autopairs' },
   { import = 'plugins.gitsigns' },
   { import = 'plugins.color' },
@@ -32,10 +32,10 @@ require('lazy').setup {
   { import = 'plugins.lualine' },
   { import = 'plugins.mini' },
   { import = 'plugins.treesitter' },
-  { import = 'plugins.telescope' },
+--  { import = 'plugins.telescope' },
+  { import = 'plugins.picker'},
   { import = 'plugins.todo' },
   { import = 'plugins.formatters' },
-  -- { import = 'plugins.indent_line' },
   { import = 'plugins.fugitive' },
   { import = 'plugins.neo-tree' },
   { import = 'plugins.nvim-cmp' },
@@ -56,7 +56,11 @@ require('lazy').setup {
   { import = 'plugins.git' },
   { import = 'plugins.neogit' },
   { import = 'plugins.gdb' },
-  { import = 'plugins.sleuth' },
+  -- { import = 'plugins.sleuth' },
   { import = 'plugins.cpp-tools' },
   { import = 'plugins.sticky' },
+  { import = 'plugins.ocaml' },
+  { import = 'plugins.conjure' },
+  { import = 'plugins.surround'},
+  -- { import = 'plugins.indent' },
 }
