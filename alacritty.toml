@@ -17,9 +17,12 @@ cyan    = '#56b6c2'
 white   = '#ffffff'
 
 [font.normal]
-family = "Comic code"
+family = "Office Code Pro"
 #family = "Hack"
-style = "Regular"
+#style = "Regular"
 
 [font]
-size = 11
+size = 10
+
+[window]
+opacity = 0.99
