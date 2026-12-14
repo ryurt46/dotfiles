@@ -13,12 +13,11 @@ ZSH_THEME_GIT_PROMPT_SUFFIX="›%{$reset_color%} "
 ZSH_THEME_GIT_PROMPT_DIRTY="*"
 ZSH_THEME_GIT_PROMPT_CLEAN=""
 
-ps1_user="%{$fg[green]%}%n"
 ps1_host="%{$fg[blue]%}%m"
 ps1_path="%{$fg[cyan]%}[%~]"
 ps1_git='$(git_prompt_info)'
 ps1_suffix="%(?.%{$fg[green]%}.%{$fg[red]%})$%{$reset_color%}"
-PROMPT="%B${ps1_user} ${ps1_host} ${ps1_path}%b ${ps1_git}${ps1_suffix} "
+PROMPT="%B${ps1_host} ${ps1_path}%b ${ps1_git}${ps1_suffix} "
 
 #Aliases
 alias v="nvim"
@@ -57,3 +56,4 @@ export PATH="$HOME/.local/bin:$PATH"
 #
 
 export PATH=$PATH:/home/ryurt/.spicetify
+export PATH=$PATH:/opt/zig
