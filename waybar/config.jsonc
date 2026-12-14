@@ -9,7 +9,7 @@
     ],
 
     "modules-center": [
-
+        "custom/spacer"
     ],
 
     "modules-right": [
@@ -22,15 +22,21 @@
         "pulseaudio"
         //"wlr/taskbar"
     ],
-
-    "hyprland/workspaces": {
-        "format": "{name}",
-        "on-click": "activate",
-        "on-scroll-up": "hyprctl dispatch workspace e+1",
-        "on-scroll-down": "hyprctl dispatch workspace e-1",
-        "sort-by-number": true,
-        "all-outputs": false
-    },
+        "hyprland/workspaces": {
+            "format": "{name}",
+            "on-click": "activate",
+            "enable-bar-scroll": true,
+            "on-scroll-up": "hyprctl dispatch workspace m+1",
+            "on-scroll-down": "hyprctl dispatch workspace m-1",
+            "sort-by-number": true,
+            "all-outputs": false
+        },
+        "custom/spacer": {
+            "format": "                                                                                ",
+            "on-scroll-up": "hyprctl dispatch workspace m+1",
+            "on-scroll-down": "hyprctl dispatch workspace m-1",
+            "tooltip": false
+        },
     // Network
     "network": {
         "format-ethernet": "E: {ipaddr}",
@@ -48,7 +54,10 @@
     },
 
     // CPU temperature
+    // CPU temperature
     "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon5/temp1_input",
+        "input-filename": "temp1_input",
         "format": "CPU: {temperatureC} °C",
         "critical-threshold": 80,
         "tooltip": false

@@ -1,13 +1,13 @@
 * {
-    font-family: "Office Code Pro";
-    font-size: 14px;
+    font-family: "Office Code Pro", monospace;
+    font-size: 13.5px;
     min-height: 0;
     border: none;
     border-radius: 0;
 }
 
 window#waybar {
-    background: #2E3440;
+    background: #2e323b;
     color: #D8DEE9;
 }
 
@@ -76,4 +76,15 @@ window#waybar {
 
 #battery.critical {
     color: #BF616A;
+}
+
+#clock,
+#network,
+#battery,
+#temperature,
+#disk,
+#cpu,
+#memory,
+#pulseaudio {
+    margin: 0 3px;
 }
